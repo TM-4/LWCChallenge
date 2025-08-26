@@ -1,0 +1,47 @@
+<template>
+    <!-- // 商品追加のクイックアクションパネル -->
+    <lightning-quick-action-panel header="商品追加">
+        <!-- // 見積明細名の入力 -->
+        <lightning-input type="text" label="見積明細名" data-field="lineItemName" value={lineItemName} onchange={handleFieldChange} required></lightning-input>
+
+        <!-- // 大項目と小項目の選択 -->
+        <lightning-combobox
+            label="大項目"
+            value={selectedCategory}
+            placeholder="大項目を選択..."
+            options={categoryOptions}
+            onchange={handleCategoryChange}>
+        </lightning-combobox>
+
+        <!-- // 小項目の選択は大項目が選択された後に有効になる -->
+        <lightning-combobox
+            label="小項目"
+            value={selectedSubCategory}
+            placeholder="小項目を選択..."
+            options={subCategoryOptions}
+            onchange={handleSubCategoryChange}>
+        </lightning-combobox>
+
+        <!-- // 商品の選択 -->
+        <div class="slds-m-vertical_medium">
+            <lightning-datatable
+                key-field="Id"
+                data={products}
+                columns={columns}
+                onrowselection={handleRowSelection}
+                max-row-selection="1">
+            </lightning-datatable>
+        </div>
+
+        <!-- // 選択された商品の情報を表示 -->
+        <lightning-input type="number" label="数量" data-field="quantity" value={quantity} onchange={handleFieldChange} required></lightning-input>
+        <lightning-input type="number" label="販売価格" formatter="currency" step="0.01" data-field="unitPrice" value={unitPrice} onchange={handleFieldChange} required></lightning-input>
+        <lightning-input type="number" label="原価" formatter="currency" step="0.01" data-field="costPrice" value={costPrice} onchange={handleFieldChange} read-only></lightning-input>
+        <lightning-input type="number" label="税抜小計" formatter="currency" step="0.01" value={subtotal} read-only></lightning-input>
+        <div slot="footer">
+            <!-- // キャンセルと保存ボタン -->
+            <button class="slds-button slds-button_neutral" onclick={handleCancel}>キャンセル</button>
+            <button class="slds-button slds-button_brand" onclick={handleSave}>保存</button>
+        </div>
+    </lightning-quick-action-panel>
+</template>
